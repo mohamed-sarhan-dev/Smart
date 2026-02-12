@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Systems Portfolio</title>
+    <style>
+        * {
+            margin:0; 
+            padding:0;
+            box-sizing: border-box;
+            font-family: 'Cairo',sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #333; 
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none; 
+            color: inherit;
+        }
+
+        header {
+            background: linear-gradient(90deg, #0f2c54, #0f4d91); 
+            padding: 10px 50px;
+            display:flex; 
+            align-items: center;
+            justify-content: space-between;
+            justify-items: auto;
+            color: #fff;
+        }
+
+        header img {
+            height: 110px;
+        }
+
+
+        header h1 {
+            font-size: 28px;
+            margin-left: 15px;
+        }
+
+        nav a {
+            margin-left: 50px; 
+            font-weight: bold;
+            font-size: 20px;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #4cd964;
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; 
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(180deg, #0f4d91, #4cd964); 
+            color: #fff;
+        }
+
+        .hero h2 {
+            font-size: 48px; 
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px; 
+            max-width: 700px;
+        }
+
+        section {
+            padding: 80px 50px;
+        }
+
+        section h2 {
+            font-size: 36px;
+            color: #0f2c54; 
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto; 
+            text-align: center; 
+            font-size: 18px;
+        }
+
+        .team-container {
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 30px;
+        }
+
+        .team-member {
+            background: #ffffff; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+            width: 250px; 
+            text-align: center; 
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-member img {
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            margin-bottom: 15px;
+        }
+
+        .team-member h3 {
+            font-size: 20px; 
+            color: #05080e; 
+            margin-bottom: 8px;
+        }
+
+        .team-member p {
+            font-size: 16px; 
+            color: #555;
+        }
+
+        .services-container {
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 30px;
+        }
+
+        .service {
+            background: linear-gradient(135deg, #0f4d91, #4cd964); 
+            padding: 30px; 
+            border-radius: 16px; 
+            width: 280px; 
+            text-align: center; 
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .service h3 {
+            font-size: 22px; 
+            margin-bottom: 15px;
+        }
+
+        .service p {
+            font-size: 16px; 
+            line-height: 1.5;
+        }
+
+        .service img {
+            display: block;
+            margin: 0 auto 15px auto;
+        }
+
+        /* Responsive */
+        @media(max-width:768px){
+            .services-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .service {
+                width: 90%;
+            }
+        }
+
+        .products-container {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px;
+        }
+                    #products {
+        padding: 80px 10%;
+        background: #f6f8fb;
+        }
+
+        #products h2 {
+        text-align: center;
+        font-size: 34px;
+        margin-bottom: 50px;
+        color: #0f2c54;
+        }
+
+        .products-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        }
+
+        .product {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #222;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        transition: 0.3s ease;
+        }
+
+        .product img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        }
+
+        .product h3 {
+        font-size: 21px;
+        margin: 18px 18px 10px;
+        color: #0f2c54;
+        }
+
+        .product p {
+        font-size: 16px;
+        margin: 0 18px 22px;
+        color: #555;
+        line-height: 1.6;
+        }
+
+        .product:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+        }
+
+        footer {
+            background: #0f2c54; 
+            color: #fff; 
+            text-align: center; 
+            padding: 30px 20px; 
+            margin-top: 50px;
+        }
+
+        @media(max-width: 768px){
+            header {flex-direction: column; 
+                align-items: flex-start;
+            }
+            nav a {margin-left: 0; 
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display:flex; align-items:center;">
+            <img src="logo.png" alt="Smart Systems Logo">
+            <h1>Smart Systems</h1>
+        </div>
+        <nav>
+            <a href="#about">عن الشركة</a>
+            <a href="#team">فريقنا</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#products">منتجاتنا</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>حلول رقمية ذكية للتحول الرقمي في القطاعات الحيوية</h2>
+        <p>نحن مهندسو التحول الرقمي للمستقبل، نقدم حلول برمجية متكاملة، أنظمة سحابية وخدمات مبتكرة للمؤسسات والأفراد.</p>
+    </section>
+
+    <section id="about" class="about">
+        <h2>عن الشركة</h2>
+        <p>Smart Systems هي شركة رائدة متخصصة في ابتكار الأنظمة البرمجية والحلول السحابية، مع تركيز على القطاعات الحيوية والقطاع الطبي والقرى، لتحويل المشكلات الإدارية والتقنية إلى أدوات ذكية تعزز الكفاءة والأمان.</p>
+    </section>
+
+ <section id="team">
+    <h2>فريقنا</h2>
+    <div class="team-container">
+        <div class="team-member">
+            <img src="WhatsApp Image 2026-02-13 at 1.05.41 AM.jpeg" alt="CEO">
+            <h3>المدير التنفيذي</h3>
+            <p>مسؤول عن الرؤية الاستراتيجية والشراكات الكبرى</p>
+        </div>
+        <div class="team-member">
+            <img src="WhatsApp Image 2026-02-13 at 12.56.14 AM.jpeg" alt="COO">
+            <h3>مدير العمليات</h3>
+            <p>مشرف على المشاريع وضمان الجودة</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/56.jpg" alt="HR">
+            <h3>الموارد البشرية</h3>
+            <p>استقطاب المواهب، التدريب، وإدارة الحوافز</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Developer">
+            <h3>Full-Stack Developer</h3>
+            <p>تطوير الأنظمة الخلفية والواجهات الأمامية</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="UI/UX Designer">
+            <h3>UI/UX Designer</h3>
+            <p>تصميم تجربة مستخدم سهلة وفعالة</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="Graphic Designer">
+            <h3>Graphic Designer</h3>
+            <p>تصميم الهوية البصرية للشركة والمنتجات</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/women/75.jpg" alt="Video Editor">
+            <h3>Video Editor</h3>
+            <p>إنتاج فيديوهات تعليمية ودعائية احترافية</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/80.jpg" alt="Marketing Team">
+            <h3>Marketing Team</h3>
+            <p>خبراء التسويق الرقمي وبناء العلامة التجارية</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/82.jpg" alt="Sales Force">
+            <h3>Sales Force</h3>
+            <p>إقناع العملاء وتوسيع المبيعات</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/women/90.jpg" alt="Public Relations">
+            <h3>PR</h3>
+            <p>بناء علاقات استراتيجية مع الجهات المختلفة</p>
+        </div>
+    </div>
+</section>
+
+
+
+ <section id="services">
+    <h2>خدماتنا</h2>
+    <div class="services-container">
+        <div class="service">
+            <img src="https://img.icons8.com/ios-filled/100/ffffff/cloud.png" alt="Cloud Systems" style="margin-bottom:15px; width:60px; height:60px;">
+            <h3>تطوير الأنظمة السحابية</h3>
+            <p>منصات إدارة بيانات آمنة، سريعة وقابلة للتوسع.</p>
+        </div>
+        <div class="service">
+            <img src="https://img.icons8.com/ios-filled/100/ffffff/code.png" alt="Web Development" style="margin-bottom:15px; width:60px; height:60px;">
+            <h3>تصميم وتطوير المواقع</h3>
+            <p>مواقع تفاعلية وسهلة الاستخدام مع تجربة مستخدم سلسة.</p>
+        </div>
+        <div class="service">
+            <img src="https://img.icons8.com/ios-filled/100/ffffff/data-protection.png" alt="Data Analysis" style="margin-bottom:15px; width:60px; height:60px;">
+            <h3>تحليل البيانات وتأمينها</h3>
+            <p>تشفير وحماية قواعد البيانات لضمان أمان المعلومات الحساسة.</p>
+        </div>
+        <div class="service">
+            <img src="https://img.icons8.com/ios-filled/100/ffffff/technical-support.png" alt="Support" style="margin-bottom:15px; width:60px; height:60px;">
+            <h3>الدعم الفني والصيانة</h3>
+            <p>فريق دعم 24/7 لضمان استقرار الأنظمة وحل أي مشاكل تقنية بسرعة.</p>
+        </div>
+    </div>
+</section>
+
+   <section id="products">
+  <h2>منتجاتنا</h2>
+
+  <div class="products-container">
+
+    <a href="https://ehabehab55201-bit.github.io/yoosef/"
+       target="_blank"
+       class="product">
+      <img src="card.jpeg" alt="الكارت الذكي للمريض">
+      <h3>الكارت الذكي للمريض</h3>
+      <p>ربط المريض بالطبيب والصيدلية عبر QR Code مع تاريخ طبي شامل.</p>
+    </a>
+
+    <a href="#"
+       class="product">
+      <img src="SYSTEM.jpg" alt="نظام كاشير ذكي">
+      <h3>نظام كاشير ذكي</h3>
+      <p>إدارة المبيعات والمخزون مع إصدار الفواتير الإلكترونية.</p>
+    </a>
+
+    <a href="https://mohamed-sarhan-dev.github.io/Smart-Village/"
+       target="_blank"
+       class="product">
+      <img src="village.jpg" alt="منصة القرية الذكية">
+      <h3>منصة القرية الذكية</h3>
+      <p>جمع جميع خدمات القرية في مكان واحد لتسهيل حياة المواطن.</p>
+    </a>
+
+  </div>
+</section>
+
+
+    <section id="contact">
+        <h2>تواصل معنا</h2>
+        <p style="text-align:center; font-size:18px;">info@smartsystems.com | +20 1272050828 +20 1016737230 |  مصر</p>
+    </section>
+
+    <footer>
+        &copy; 2026 Smart Systems. جميع الحقوق محفوظة.
+    </footer>
+</body>
+</html>
